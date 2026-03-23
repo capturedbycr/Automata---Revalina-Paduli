@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scientific Number Validator - Premium</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #9c3725;
+            --secondary: #f3e9dc;
+            --accent: #ff7e5f;
+            --glass: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background: linear-gradient(-45deg, #1a1a2e, #16213e, #0f3460, #9c3725);
+            background-size: 400% 400%;
+            animation: gradientMove 15s ease infinite;
+            overflow: hidden;
+            color: white;
+        }
+
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* EFEK PARTIKEL DI BACKGROUND */
+        .bubbles {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+        .bubble {
+            position: absolute;
+            bottom: -100px;
+            width: 40px;
+            height: 40px;
+            background: var(--glass);
+            border-radius: 50%;
+            opacity: 0.5;
+            animation: rise 10s infinite ease-in;
+        }
+
+        @keyframes rise {
+            from { transform: translateY(0) rotate(0deg); opacity: 0.5; }
+            to { transform: translateY(-1000px) rotate(720deg); opacity: 0; }
+        }
+
+        /* MENU BAR - GLASSMORPHISM */
+        .menu {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            backdrop-filter: blur(10px);
+            background: rgba(0, 0, 0, 0.3);
+            padding: 10px 20px;
+            border-radius: 50px;
+            border: 1px solid var(--glass-border);
+            z-index: 100;
+        }
+
+        .menu button {
+            padding: 8px 18px;
+            border: none;
+            background: transparent;
+            color: white;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-weight: 500;
+        }
+
+        .menu button:hover {
+            background: var(--primary);
+            box-shadow: 0 0 15px var(--primary);
+        }
+
+        /* DROPDOWN ANIMATION */
+        .dropdown {
+            display: none;
+            position: absolute;
+            top: 45px;
+            left: 0;
+            background: white;
+            color: #333;
+            min-width: 180px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+            border-radius: 12px;
+            overflow: hidden;
+            transform: translateY(10px);
+            opacity: 0;
+            transition: 0.3s;
+        }
+
+        .menu-item:hover .dropdown {
+            display: block;
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .dropdown div {
+            padding: 12px 15px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .dropdown div:hover {
+            background: #f0f0f0;
+            padding-left: 20px;
+            color: var(--primary);
+        }
+
+        /* CONTAINER DESIGN */
+        .container, .about {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            padding: 40px;
+            border-radius: 24px;
+            border: 1px solid var(--glass-border);
+            text-align: center;
+            width: 420px;
+            box-shadow: 0 25px 45px rgba(0,0,0,0.2);
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        h2 { margin-bottom: 20px; letter-spacing: 1px; }
+
+        /* INPUT FIELD */
+        input {
+            width: 100%;
+            padding: 15px;
+            border-radius: 12px;
+            border: 2px solid transparent;
+            outline: none;
+            background: rgba(255, 255, 255, 0.9);
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 16px;
+            transition: 0.3s;
+            color: #333;
+        }
+
+        input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 15px rgba(255, 126, 95, 0.4);
+        }
+
+        /* BUTTONS */
+        button.check {
+            width: 100%;
+            padding: 12px;
+            border-radius: 12px;
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            color: white;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            transition: 0.3s;
+            text-transform: uppercase;
+        }
+
+        button.check:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(156, 55, 37, 0.4);
+        }
+
+        /* HISTORY */
+        .history {
+            margin-top: 20px;
+            font-size: 13px;
+            height: 120px;
+            overflow-y: auto;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 10px;
+            border-radius: 10px;
+            text-align: left;
+        }
+
+        /* SCROLLBAR */
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 10px; }
+
+        /* TAB SYSTEM */
+        .tab { display: none; }
+        .active { display: block; animation: slideUp 0.5s ease; }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bubbles" id="bubbleContainer"></div>
+
+    <div class="menu">
+        <button onclick="showTab('home')">Home</button>
+        <div class="menu-item" style="position:relative;">
+            <button>Edit</button>
+            <div class="dropdown">
+                <div onclick="undo()">Undo</div>
+                <div onclick="redo()">Redo</div>
+                <div onclick="copyText()">Copy</div>
+                <div onclick="pasteText()">Paste</div>
+                <div onclick="clearInput()">Clear Input</div>
+            </div>
+        </div>
+        <div class="menu-item" style="position:relative;">
+            <button>Run</button>
+            <div class="dropdown">
+                <div onclick="validateNumber()">Validate</div>
+                <div onclick="validateBatch()">Batch Test</div>
+                <div onclick="autoValidate()">Auto Run</div>
+                <div onclick="stopAuto()">Stop</div>
+            </div>
+        </div>
+        <button onclick="showTab('about')">About</button>
+    </div>
+
+    <div id="home" class="tab active">
+        <div class="container">
+            <h2> Scientific Number Validator</h2>
+            <input type="text" id="inputNumber" placeholder="Contoh: 1.23e-10" autocomplete="off">
+            <button class="check" onclick="validateNumber()">Check</button>
+            <p id="message" style="margin-top: 15px; font-weight: 600;"></p>
+            <div class="history" id="history">
+                <span style="opacity: 0.5;">Your activities will appear here...</span>
+            </div>
+        </div>
+    </div>
+
+    <div id="about" class="tab">
+        <div class="about">
+            <h2>Student Profile</h2>
+            <div style="text-align: left; line-height: 2;">
+                <p><b>Name:</b> Revalina A. Paduli</p>
+                <p><b>NIM:</b> 241011060087</p>
+                <p><b>Class:</b> Information System - C</p>
+                <p><b>Course:</b> Teori Bahasa & Automata</p>
+                <p><b>University:</b> Universitas Sam Ratulangi</p>
+            </div>
+            <button class="check" style="margin-top: 20px;" onclick="showTab('home')">Back Home</button>
+        </div>
+    </div>
+
+    <script>
+        // BACKGROUND BUBBLES GENERATOR
+        const container = document.getElementById('bubbleContainer');
+        for (let i = 0; i < 15; i++) {
+            const bubble = document.createElement('div');
+            bubble.className = 'bubble';
+            bubble.style.left = Math.random() * 100 + '%';
+            bubble.style.width = bubble.style.height = (Math.random() * 50 + 20) + 'px';
+            bubble.style.animationDelay = (Math.random() * 10) + 's';
+            bubble.style.animationDuration = (Math.random() * 10 + 5) + 's';
+            container.appendChild(bubble);
+        }
+
+        let historyLog = [];
+        let autoInterval = null;
+
+        function showTab(tabId) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+        }
+
+        function validateNumber() {
+            const input = document.getElementById('inputNumber').value.trim();
+            const msg = document.getElementById('message');
+            const historyDiv = document.getElementById('history');
+
+            // REGEX Penjelasan:
+            // ^[+-]?           : Opsional tanda plus atau minus di awal
+            // (\d+(\.\d+)?|    : Digit dengan opsional desimal ATAU
+            // \.\d+)           : Desimal yang diawali titik (.5)
+            // [eE]             : Huruf e atau E sebagai pemisah eksponen
+            // [+-]?\d+$        : Opsional tanda +/- diikuti digit eksponen
+            const regex = /^[+-]?(\d+(\.\d+)?|\.\d+)[eE][+-]?\d+$/;
+
+            if (input === "") {
+                msg.innerText = "⚠️ Input cannot be empty!";
+                msg.style.color = "#ffcc00";
+                return;
+            }
+
+            let result = "";
+            if (regex.test(input)) {
+                result = `🟢 ${input} - VALID`;
+                msg.style.color = "#2ecc71";
+                msg.style.textShadow = "0 0 10px rgba(46, 204, 113, 0.5)";
+            } else {
+                result = `🔴 ${input} - INVALID`;
+                msg.style.color = "#ff4757";
+                msg.style.textShadow = "0 0 10px rgba(255, 71, 87, 0.5)";
+            }
+
+            msg.innerText = result;
+            historyLog.unshift(result); // Tambahkan ke atas
+            updateHistory();
+        }
+
+        function updateHistory() {
+            const historyDiv = document.getElementById('history');
+            historyDiv.innerHTML = historyLog.map(item => `<div>${item}</div>`).join("");
+        }
+
+        function clearInput() { document.getElementById('inputNumber').value = ""; }
+        function copyText() { 
+            navigator.clipboard.writeText(document.getElementById('inputNumber').value);
+            alert("Copied to clipboard!");
+        }
+        function pasteText() {
+            navigator.clipboard.readText().then(text => {
+                document.getElementById('inputNumber').value = text;
+            });
+        }
+
+        function validateBatch() {
+            const samples = ["1.5e10", "-0.5E+3", "abc", "2.2e"];
+            let i = 0;
+            const timer = setInterval(() => {
+                if(i >= samples.length) { clearInterval(timer); return; }
+                document.getElementById('inputNumber').value = samples[i];
+                validateNumber();
+                i++;
+            }, 800);
+        }
+
+        function autoValidate() {
+            if(autoInterval) return;
+            alert("Auto mode on: Generating random numbers every 2s");
+            autoInterval = setInterval(() => {
+                let num = (Math.random() * 10).toFixed(2) + "e" + Math.floor(Math.random() * 15);
+                document.getElementById('inputNumber').value = num;
+                validateNumber();
+            }, 2000);
+        }
+
+        function stopAuto() {
+            clearInterval(autoInterval);
+            autoInterval = null;
+            alert("Auto validation stopped.");
+        }
+
+        function undo() { alert("Undo is not available in web storage"); }
+        function redo() { alert("Redo is not available in web storage"); }
+    </script>
+
+</body>
+</html>
